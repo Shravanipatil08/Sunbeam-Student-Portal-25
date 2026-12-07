@@ -8,7 +8,7 @@ const adminRouter = require("./Routes/Admin");
 const publicRouter = require("./Routes/Public");
 
 //This line imports the student routes module and stores it in studentRouter.
-const studentRouter = require("./Routes/Students");
+const studentRouter = require("./Routes/Student");
 
 const cors = require("cors")
 
@@ -17,7 +17,7 @@ const { authenticationUser, authorizedUser } = require("./Utils/userAuth");
 app.use(cors())
 app.use(express.json());
 
-app.use("/uploads",express.static("uploads"))
+app.use("/uploads", express.static("uploads"))
 app.use("/public", publicRouter);
 app.use("/admin", authenticationUser, authorizedUser, adminRouter);
 app.use("/students", authenticationUser, studentRouter);
